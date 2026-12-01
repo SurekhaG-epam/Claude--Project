@@ -1,0 +1,21 @@
+{
+  "name": "prudent-portal-playwright",
+  "version": "1.0.0",
+  "description": "Playwright tests for the Prudent Plus portal: login, active policies and family covered",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:login": "playwright test --project=login",
+    "test:dashboard": "playwright test --project=dashboard",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://www.prudentplus.in/"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "dotenv": "^16.4.5"
+  }
+}
