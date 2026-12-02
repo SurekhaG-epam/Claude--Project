@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "handoff_schema": "../agent-handoff.schema.json",
+  "agents": [
+    {
+      "id": "requirements",
+      "definition": "requirements-agent.md",
+      "role": "Map repository requirements and identify assumptions."
+    },
+    {
+      "id": "design",
+      "definition": "design-agent.md",
+      "role": "Plan scoped changes and safe verification."
+    },
+    {
+      "id": "test",
+      "definition": "test-agent.md",
+      "role": "Run approved checks and record reproducible evidence."
+    },
+    {
+      "id": "review",
+      "definition": "review-agent.md",
+      "role": "Independently review changes, evidence, and privacy."
+    },
+    {
+      "id": "release",
+      "definition": "release-agent.md",
+      "role": "Prepare PR metadata and verify release readiness."
+    }
+  ]
+}

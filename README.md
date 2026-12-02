@@ -28,6 +28,9 @@ data/expected.js     CP-3 baseline values
 pages/               page objects (LoginPage, DashboardPage)
 tests/               auth.setup.js, login / active-policies / family-covered specs
 features/            Gherkin scenarios (login and dashboard)
+agents/               Agent role definitions and handoff conventions
+hooks/                Optional local STLC approval pre-commit hook
+docs/                 Test evidence, gate status, and project summary
 ```
 
 ## Notes
@@ -35,3 +38,6 @@ features/            Gherkin scenarios (login and dashboard)
 - Login selectors in `pages/LoginPage.js` are assumptions; CP-3 does not describe the login form. Fix them there if they miss.
 - Dashboard tests are read-only: they open the two dialogs and assert no write requests.
 - Reports and traces can contain member data. Keep them private.
+- See [agent-orchestration.md](./agent-orchestration.md) and [sdlc.md](./sdlc.md) for the governance workflow and release gates.
+- Install the optional approval hook with `git config core.hooksPath hooks`. Test-impacting staged changes require an approved `docs/stlc-approval.json`; documentation-only changes do not.
+- The negative-password login test submits a deliberately invalid password to a real account. Run it only with an explicitly approved, non-production test account.
