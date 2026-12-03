@@ -1,7 +1,10 @@
 {
-  "status": "pending",
-  "scope": "Pending explicit human approval for test-impacting changes or external portal test execution.",
-  "approver": null,
-  "approved_at": null,
-  "evidence": []
+  "status": "approved",
+  "scope": "Limited to running the Playwright 'login' project (tests/login.spec.js) against the existing Prudent Plus portal configured in .env. Dashboard specs (active-policies, family-covered) and the 'setup' project are NOT approved for live execution; they remain pending live sandbox validation.",
+  "approver": "Ganamanthi Surekha",
+  "approved_at": "2026-12-03",
+  "evidence": [
+    "Human instruction given in the Claude Code session on 2026-12-03 approving the login-only run and the documentation approach for remaining specs.",
+    "Login project run on 2026-12-03: 3 passed, 0 failed (see docs/test-results.md)."
+  ]
 }
