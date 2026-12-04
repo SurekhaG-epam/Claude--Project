@@ -10,12 +10,15 @@
 
 ## Branch and pull request
 
-- **Head branch:** `chore/agentic-sdlc-governance` (head commit `8518d0b`)
-- **Base branch:** `main`
-- **Pull request:** [#1 — governance: add agentic SDLC framework](https://github.com/SurekhaG-epam/Claude--Project/pull/1)
-- **Disposition:** Merged on 2026-12-03 (merge commit `c3fb32d`), before Gates 4 and 5 were complete. Flagged for governance retrospective.
-- **Commits on `main` after the merge:** `f49ff50` (gate, test-result, and report updates from 2026-12-03).
-- **Uncommitted work (2026-12-04):** the seven-phase governance framework, the renamed agent definitions, `hooks.yaml`, `workflow.yaml`, `config.yaml`, the updated `docs/stlc-approval.json`, `docs/test-results.md`, `docs/gate-status.md`, and this report. Not committed or pushed. Commit target not yet decided.
+- **Pull request #2 (open, not merged):** [chore: seven-phase agentic SDLC governance, hooks, and test records](https://github.com/SurekhaG-epam/Claude--Project/pull/2)
+  - **Head branch:** `chore/seven-phase-governance` (commit `d89f79b`)
+  - **Base branch:** `main`
+  - **Contents:** seven-phase workflow, eight agent definitions, `hooks.yaml`, `workflow.yaml`, `config.yaml`, the two new hooks, Gate 3 approval for the dashboard and setup specs, and the 2026-12-03 and 2026-12-04 test records.
+  - **Status:** awaiting human review. Gate 5 is blocked, and `pre-merge-validation` fails until phase sign-offs are recorded.
+- **Pull request #1 (merged):** [governance: add agentic SDLC framework](https://github.com/SurekhaG-epam/Claude--Project/pull/1)
+  - **Head branch:** `chore/agentic-sdlc-governance` (head commit `8518d0b`)
+  - **Disposition:** merged on 2026-12-03 (merge commit `c3fb32d`), before Gates 4 and 5 were complete. Flagged for governance retrospective.
+  - **Follow-up commit on `main`:** `f49ff50` (gate, test-result, and report updates from 2026-12-03).
 
 ## Test execution summary
 
