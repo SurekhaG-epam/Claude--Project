@@ -1,0 +1,25 @@
+# Governance hooks. Each hook names the agents that must run it.
+# Hooks are local checks; they bind only where run (pre-commit, before a
+# phase transition, or before a merge). A passing hook never approves a gate.
+version: 1
+
+hooks:
+  - id: stlc-approval
+    script: hooks/stlc-approval-hook.js
+    event: pre-commit
+    purpose: Block sensitive files; require Gate 3 for test-impacting changes.
+    agents: [development, test]
+
+  - id: before-transition
+    script: hooks/before-transition.js
+    event: phase-entry
+    argument: "<analysis|planning|design|development|testing|review|deployment>"
+    purpose: Refuse a phase unless every earlier phase has a human sign-off; Testing also needs Gate 3.
+    agents: [analysis, planning, design, development, test, code-review, deployment]
+
+  - id: pre-merge-validation
+    script: hooks/pre-merge-validation.js
+    event: pre-merge
+    argument: "--pr-body PR_DESCRIPTION.md"
+    purpose: Require all seven phase sign-offs and a completed PR body (no placeholders, no unchecked items).
+    agents: [documentation, code-review, deployment]

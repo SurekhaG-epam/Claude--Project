@@ -1,10 +1,10 @@
 {
   "status": "approved",
-  "scope": "Limited to running the Playwright 'login' project (tests/login.spec.js) against the existing Prudent Plus portal configured in .env. Dashboard specs (active-policies, family-covered) and the 'setup' project are NOT approved for live execution; they remain pending live sandbox validation.",
+  "scope": "Live execution against the existing Prudent Plus portal configured in .env, limited to: (1) the 'login' project (tests/login.spec.js); (2) the 'setup' project (tests/auth.setup.js), which signs in and saves session state locally to playwright/.auth/; (3) the 'dashboard' specs tests/active-policies.spec.js and tests/family-covered.spec.js, read-only (open dialogs, assert values, no write requests). Headless, one worker. Approved account-lockout risk from repeated sign-ins for this cycle. Does not approve writes to the portal, negative-password tests beyond the existing login spec, or any staging/production change.",
   "approver": "Ganamanthi Surekha",
-  "approved_at": "2026-12-03",
+  "approved_at": "2026-12-04T00:00:00Z",
   "evidence": [
-    "Human instruction given in the Claude Code session on 2026-12-03 approving the login-only run and the documentation approach for remaining specs.",
-    "Login project run on 2026-12-03: 3 passed, 0 failed (see docs/test-results.md)."
+    "Human instruction in the Claude Code session on 2026-12-04 approving the dashboard specs, auth.setup.js, and acceptance of account-lockout risk.",
+    "Earlier login-project run on 2026-12-03: 3 passed, 0 failed (docs/test-results.md)."
   ]
 }

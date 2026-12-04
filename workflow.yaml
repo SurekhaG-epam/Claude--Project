@@ -1,0 +1,42 @@
+# SDLC workflow. Each phase is entered only after the previous phase's human sign-off.
+version: 2
+gates:
+  3: "STLC approval (docs/stlc-approval.json)"
+  4: "Verification (docs/test-results.md, docs/gate-status.md)"
+  5: "Release (human sign-off and merge)"
+
+phases:
+  - id: analysis
+    agents: [analysis]
+    signoff: analysis
+    outputs: [requirements mapping, assumptions, exclusions, handoff]
+  - id: planning
+    agents: [planning]
+    signoff: planning
+    outputs: [ordered work plan, verification plan, risks, handoff]
+    requires: [analysis]
+  - id: design
+    agents: [design]
+    signoff: design
+    outputs: [design handoff, check classification]
+    requires: [analysis, planning]
+  - id: development
+    agents: [development]
+    signoff: development
+    outputs: [reviewable change, handoff]
+    requires: [design]
+  - id: testing
+    agents: [test]
+    signoff: testing
+    outputs: [docs/test-results.md entry, handoff]
+    requires: [development, gate: 3]
+  - id: review
+    agents: [documentation, code-review]
+    signoff: review
+    outputs: [review findings, PR checklist, documentation check]
+    requires: [testing]
+  - id: deployment
+    agents: [deployment]
+    signoff: deployment
+    outputs: [completed PR description, pre-merge hook result, final report]
+    requires: [review]

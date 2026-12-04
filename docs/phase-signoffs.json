@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "description": "Human sign-off per SDLC phase. Agents may draft evidence but must never set status to approved or write an approver that is an agent. Checked by hooks/before-transition.js and hooks/pre-merge-validation.js.",
+  "phases": {
+    "analysis": {
+      "owner_agent": "analysis",
+      "status": "pending",
+      "approver": null,
+      "approved_at": null,
+      "evidence": []
+    },
+    "planning": {
+      "owner_agent": "planning",
+      "status": "pending",
+      "approver": null,
+      "approved_at": null,
+      "evidence": []
+    },
+    "design": {
+      "owner_agent": "design",
+      "status": "pending",
+      "approver": null,
+      "approved_at": null,
+      "evidence": []
+    },
+    "development": {
+      "owner_agent": "development (agents assist under review; human-implemented)",
+      "status": "pending",
+      "approver": null,
+      "approved_at": null,
+      "evidence": []
+    },
+    "testing": {
+      "owner_agent": "test",
+      "status": "pending",
+      "approver": null,
+      "approved_at": null,
+      "evidence": []
+    },
+    "review": {
+      "owner_agent": "documentation, code-review",
+      "status": "pending",
+      "approver": null,
+      "approved_at": null,
+      "evidence": []
+    },
+    "deployment": {
+      "owner_agent": "deployment",
+      "status": "pending",
+      "approver": null,
+      "approved_at": null,
+      "evidence": []
+    }
+  }
+}

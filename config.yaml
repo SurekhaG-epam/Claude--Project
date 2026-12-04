@@ -1,0 +1,24 @@
+# Project governance configuration. Values here are declarative; hooks read
+# the JSON records in docs/ and do not parse this file.
+version: 1
+project:
+  name: Prudent Plus portal Playwright tests
+  default_branch: main
+  pull_request_template: PR_DESCRIPTION.md
+  review_checklist: PR_REVIEW_CHECKLIST.md
+records:
+  phase_signoffs: docs/phase-signoffs.json
+  stlc_approval: docs/stlc-approval.json
+  gate_status: docs/gate-status.md
+  test_results: docs/test-results.md
+  final_report: FINAL_REPORT.md
+  changelog: CHANGELOG.md
+agents:
+  definitions: agents/
+  manifest: agents/manifest.json
+  handoff_schema: agent-handoff.schema.json
+policy:
+  merge_by_agent: false
+  sign_off_by_agent: false
+  live_portal_requires_gate: 3
+  negative_login_test_requires: approved non-production account

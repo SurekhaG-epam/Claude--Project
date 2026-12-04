@@ -1,31 +1,26 @@
 {
-  "version": 1,
+  "version": 4,
   "handoff_schema": "../agent-handoff.schema.json",
+  "phases": ["analysis", "planning", "design", "development", "testing", "review", "deployment"],
+  "signoff_record": "docs/phase-signoffs.json",
+  "hooks_config": "hooks.yaml",
+  "workflow": "workflow.yaml",
   "agents": [
-    {
-      "id": "requirements",
-      "definition": "requirements-agent.md",
-      "role": "Map repository requirements and identify assumptions."
-    },
-    {
-      "id": "design",
-      "definition": "design-agent.md",
-      "role": "Plan scoped changes and safe verification."
-    },
-    {
-      "id": "test",
-      "definition": "test-agent.md",
-      "role": "Run approved checks and record reproducible evidence."
-    },
-    {
-      "id": "review",
-      "definition": "review-agent.md",
-      "role": "Independently review changes, evidence, and privacy."
-    },
-    {
-      "id": "release",
-      "definition": "release-agent.md",
-      "role": "Prepare PR metadata and verify release readiness."
-    }
+    { "id": "analysis", "definition": "analysis.md", "phase": "analysis", "human_signoff": "analysis",
+      "role": "Map requirements to acceptance criteria; record assumptions and exclusions." },
+    { "id": "planning", "definition": "planning.md", "phase": "planning", "human_signoff": "planning",
+      "role": "Produce the ordered work plan and verification plan." },
+    { "id": "design", "definition": "design.md", "phase": "design", "human_signoff": "design",
+      "role": "Propose the smallest architecture-consistent change and classify checks." },
+    { "id": "development", "definition": "development.md", "phase": "development", "human_signoff": "development",
+      "role": "Implement the approved design in a reviewable change; human-owned." },
+    { "id": "test", "definition": "test.md", "phase": "testing", "human_signoff": "testing",
+      "role": "Run Gate 3-authorized checks and record sanitized evidence." },
+    { "id": "documentation", "definition": "documentation.md", "phase": "review", "human_signoff": "review",
+      "role": "Keep changelog, final report, and gate records consistent with evidence." },
+    { "id": "code-review", "definition": "code-review.md", "phase": "review", "human_signoff": "review",
+      "role": "Independently review diff, evidence, and privacy against the checklist." },
+    { "id": "deployment", "definition": "deployment.md", "phase": "deployment", "human_signoff": "deployment",
+      "role": "Prepare PR metadata, run the pre-merge hook, and report merge readiness." }
   ]
 }
